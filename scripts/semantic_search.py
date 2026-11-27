@@ -614,6 +614,7 @@ def display_output(output):
 
     if output["status"] == "abstain":
         print(f"\nNO RESULT: {output['message']}")
+        print("NOTE: No result is NOT a safety confirmation. Ask a pharmacist or doctor.")
         print("=" * 70)
         return
 
