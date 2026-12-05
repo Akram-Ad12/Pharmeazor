@@ -1,0 +1,17 @@
+# Table of sources
+
+Corpus: **4,978 chunks** (`data/chunks/chunks.jsonl`), produced by `clean_data.py` → `chunk_documents.py`.
+Figures below are counted directly from `chunks.jsonl`.
+
+## 1. Sources: documents and excerpts, URL, date, method
+
+| Source | Documents | Excerpts (chunks) | URL | Date | Method |
+|---|---|---|---|---|---|
+| **Nomenclature officielle (MIPH)**, authority level 2 | 1 Excel file (3 sheets: current, non-renewed, withdrawn) | **1,570** `drug_record` (663 current, 290 non-renewed, 617 withdrawn) | Official MIPH URL https://www.miph.gov.dz/fr/telechargements/ ; local file `data/raw/clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx` | Nomenclature version **August 2026** | `clean_nomenclature.py`: Excel parsing, DCI normalisation, filter on the 40-drug list → `nomenclature_40_drugs_clean.csv`; `chunk_documents.py`: 1 chunk per product row |
+| **ANSM Thesaurus des interactions médicamenteuses**, authority level 3 | 1 PDF (263 pages; chunks cover pp. 3–263) | **3,367** = 3,202 `interaction` + 165 `class_definition` | Official ANSM URL https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1 ; local file `20230915-thesaurus-interactions-medicamenteuses-septembre-2023.pdf` | **September 2023** edition (file dated 2023-09-15) | `clean_data.py`: PyMuPDF text extraction with `[p.N]` tags, filtered on 40-drug terms; `chunk_documents.py`: 1 chunk per class header and per `+ PARTNER` interaction (split at 1,500 characters) |
+| **Pharm'Net**, authority level 4 | 5 PDF pages saved from the website (ibuprofène Beker 600 mg, ibuprofène Physiopharm 200 mg, ramipril Beker 2.5 mg, ramipril Physiopharm 5 mg, spironolactone micronisée 75 mg) | **5** `text_window` | <https://pharmnet-dz.com/m-925-ibuprofene-beker-600mg-comprime-pellicule-b-20><br><https://pharmnet-dz.com/m-903-ibuprofene-physiopharm-200mg-comprime-pellicule-b-30><br><https://pharmnet-dz.com/m-167-ramipril-beker-2-5mg-comprime-secable-b-30><br><https://pharmnet-dz.com/m-176-ramipril-physiopharm-5mg-comprime-secable-b-30><br><https://pharmnet-dz.com/m-1482-spironolone-75mg-comprime-pellicule-secable-b-30> | **2026-11-20** (print stamp "11/20/26" on the saved pages) | Pages printed to PDF; `clean_data.py` extraction + noise removal; `chunk_documents.py`: windows of 1,500 characters, 150-character overlap |
+| **Med'Algerie** (medal-dz.com), authority level 4 | 3 HTML search pages + `medal_data_raw.json` + `medal_data_raw.csv`; 16 distinct products | **36** `text_window` (1 from `amoxicilline.html`, 17 from the JSON, 18 from the CSV copy) | <https://medal-dz.com/search.php?filter=DCI&dci=AMOXICILLINE&dosage=all&forme=all><br><https://medal-dz.com/search.php?filter=DCI&dci=CEFIXIME&dosage=all&forme=all><br><https://medal-dz.com/search.php?filter=DCI&dci=CLINDAMYCINE&dosage=all&forme=all> | **2026-11-20** (`collected_at` = 2026-11-20T21:00:02Z) | `parser.py`: HTTP GET (`requests`) + HTML card parsing (`BeautifulSoup`); `clean_data.py` cleaning; `chunk_documents.py` window chunking |
+| **ANPP** (anpp.dz) | 0 in the corpus | **0** | <https://anpp.dz/fr/> | Crawl date not recorded | `collect_anpp.py`: priority BFS crawler (`max_pages=30`, `delay=2.0 s`), saves HTML/PDF/Excel to `data/raw/anpp`. **No ANPP file reached `clean_data/` or `chunks.jsonl`** (see section 2) |
+| **Total** | | **4,978** | | | |
+
+Check: 1,570 + 3,367 + 5 + 36 = 4,978.
