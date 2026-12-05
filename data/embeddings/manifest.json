@@ -1,0 +1,6 @@
+{
+  "status": "complete",
+  "model": "intfloat/multilingual-e5-small",
+  "chunk_count": 4978,
+  "dimension": 384
+}

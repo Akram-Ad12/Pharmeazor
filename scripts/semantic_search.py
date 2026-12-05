@@ -504,6 +504,29 @@ def search(
             matches.append((i, kind))
 
     if not matches:
+        # Fallback for long free-text clinical questions: if strict AND-matching
+        # across all content tokens finds nothing, try matching known vocabulary
+        # tokens (e.g., drug names) so multi-part questions like Q1 still retrieve
+        # candidate passages instead of abstaining prematurely.
+        if mode == "flat":
+            known_only = [t for t in tokens if t in vocabulary]
+            if known_only and known_only != match_tokens:
+                fallback_matches = []
+                for i in candidates:
+                    kind = lexical_match(
+                        index[i], metadata[i].get("chunk_type"),
+                        mode, groups, known_only,
+                    )
+                    if kind:
+                        fallback_matches.append((i, kind))
+                if fallback_matches:
+                    matches = fallback_matches
+                    warnings.append(
+                        "Long free-text query fallback applied using recognized "
+                        "vocabulary terms: " + ", ".join(known_only) + "."
+                    )
+
+    if not matches:
         return _abstain(
             "No documented entry in the indexed data contains the "
             "requested term(s). This does not prove that no interaction "
