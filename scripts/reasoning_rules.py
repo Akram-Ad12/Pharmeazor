@@ -408,10 +408,21 @@ def format_for_prompt(reasoning: Dict[str, Any], max_text: int = 1500) -> str:
 
 
 def reasoning_trace(reasoning: Dict[str, Any]) -> Dict[str, Any]:
-    """Compact machine-readable trace for the returned result object."""
+    """Machine-readable trace for the returned result object.
+
+    Week 4 keys (unchanged): applicable, entities, notes, status, rules_applied, chunk_ids.
+    Week 5 additive keys, taken from the same RuleOutcome (nothing re-derived):
+    conclusion, path (every hop with relation, direction, evidence IDs), evidence
+    (resolved source passages), warnings, classifications (per-record level codes).
+    """
     out = reasoning.get("outcome")
     return {"applicable": reasoning.get("applicable", False), "entities": reasoning.get("entities", []),
             "notes": reasoning.get("notes", []),
             "status": out.status if out else None,
             "rules_applied": out.rules_applied if out else [],
-            "chunk_ids": out.evidence_ids if out else []}
+            "chunk_ids": out.evidence_ids if out else [],
+            "conclusion": out.conclusion if out else None,
+            "path": out.path if out else [],
+            "evidence": out.evidence if out else [],
+            "warnings": out.warnings if out else [],
+            "classifications": out.details.get("classifications", []) if out else []}

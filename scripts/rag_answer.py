@@ -14,6 +14,9 @@ import semantic_search as ss
 import build_context as bc
 import knowledge_graph as kg
 import reasoning_rules as rr
+import citations as ct
+import conflicts as cf
+import source_registry as sr
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +47,13 @@ class RAGPipeline:
         self.graph = kg.KnowledgeGraph.from_jsonl(kg.DEFAULT_CORPUS)
         print(f"Knowledge graph loaded: {len(self.graph.nodes)} nodes, "
               f"{len(self.graph.edges)} edges.")
+
+        # Week 5: source registry and chunks.jsonl index used to build/verify citations.
+        self.registry = sr.load_registry()
+        if self.registry is None:
+            print("WARNING: data/source_registry.json not found; source versions will show as unavailable.",
+                  file=sys.stderr)
+        self.corpus_index = ct.load_corpus_index()
 
         self.api_key = os.getenv("GROQ_API_KEY")
         if not self.api_key:
@@ -143,6 +153,10 @@ class RAGPipeline:
                 "total_tokens": 0,
                 "finish_reason": "retrieval_abstention",
                 "graph_trace": graph_trace,
+                "citations": [],
+                "sources": [],
+                "conflicts": cf.conflict_records_from_trace(graph_trace, self.registry),
+                "answer_references": {"referenced_ids": [], "unverified_references": []},
             }
 
         # Add deterministic graph findings alongside retrieved passages.
@@ -150,6 +164,7 @@ class RAGPipeline:
         graph_context = rr.format_for_prompt(graph_reasoning)
         if graph_context:
             prepared["messages"][-1]["content"] += "\n\n" + graph_context
+            prepared["messages"][0]["content"] += "\n\n" + rr.GRAPH_PROMPT_INSTRUCTION
             for chunk_id in graph_trace["chunk_ids"]:
                 if chunk_id not in prepared["chunk_ids"]:
                     prepared["chunk_ids"].append(chunk_id)
@@ -157,15 +172,44 @@ class RAGPipeline:
         print("\n[3/3] Generating answer with Groq...")
         llm_result = self.call_groq(prepared["messages"])
 
+        # Week 5: citations come from the chunk objects actually retrieved (and graph evidence),
+        # never from the LLM text. The answer is then checked against them.
+        citations = ct.build_citations(
+            prepared["chunk_ids"], ct.collect_retrieved_chunks(search_output),
+            graph_trace["evidence"], self.registry, self.corpus_index)
+        refs = ct.check_answer_references(llm_result["answer"], citations, self.corpus_index)
+        ct.mark_references(citations, refs["referenced_ids"])
+        warnings = list(prepared["warnings"]) + ct.citation_warnings("ok", citations, refs)
+
+        conflicts = cf.conflict_records_from_trace(graph_trace, self.registry)
+        if conflicts:
+            warnings.append("Sources disagree: the indexed records for this pair give differing "
+                            "classifications. All are shown; none has been selected.")
+
         return {
             "status": "ok",
             "answer": llm_result["answer"],
             "chunk_ids": prepared["chunk_ids"],
-            "warnings": prepared["warnings"],
+            "warnings": warnings,
             "total_tokens": llm_result["total_tokens"],
             "finish_reason": llm_result["finish_reason"],
             "graph_trace": graph_trace,
+            "citations": citations,
+            "sources": _unique_documents(citations),
+            "conflicts": conflicts,
+            "answer_references": refs,
         }
+
+
+def _unique_documents(citations):
+    """Registry records of the documents the citations come from (each once)."""
+    docs, seen = [], set()
+    for c in citations:
+        d = c.get("document")
+        if d and d["document_id"] not in seen:
+            seen.add(d["document_id"])
+            docs.append(d)
+    return docs
 
 
 def display_result(result):
