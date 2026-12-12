@@ -12,6 +12,8 @@ from sentence_transformers import SentenceTransformer
 
 import semantic_search as ss
 import build_context as bc
+import knowledge_graph as kg
+import reasoning_rules as rr
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +39,11 @@ class RAGPipeline:
             raise ValueError("Unexpected embedding model dimension.")
 
         self.top_k = top_k
+
+        print("Loading knowledge graph...")
+        self.graph = kg.KnowledgeGraph.from_jsonl(kg.DEFAULT_CORPUS)
+        print(f"Knowledge graph loaded: {len(self.graph.nodes)} nodes, "
+              f"{len(self.graph.edges)} edges.")
 
         self.api_key = os.getenv("GROQ_API_KEY")
         if not self.api_key:
@@ -117,7 +124,11 @@ class RAGPipeline:
         print("\n[2/3] Building context...")
         prepared = bc.build_messages(question, search_output)
 
+        graph_reasoning = rr.graph_reasoning_for_question(self.graph, question)
+        graph_trace = rr.reasoning_trace(graph_reasoning)
+
         print("Evidence passages:", prepared["evidence_count"])
+        print("Graph reasoning applicable:", graph_trace["applicable"])
 
         # Critical safety gate: never call the LLM without retrieved evidence.
         if prepared["status"] != "ok" or prepared["evidence_count"] == 0:
@@ -131,7 +142,17 @@ class RAGPipeline:
                 "warnings": prepared["warnings"],
                 "total_tokens": 0,
                 "finish_reason": "retrieval_abstention",
+                "graph_trace": graph_trace,
             }
+
+        # Add deterministic graph findings alongside retrieved passages.
+        # The retrieval evidence gate above remains mandatory.
+        graph_context = rr.format_for_prompt(graph_reasoning)
+        if graph_context:
+            prepared["messages"][-1]["content"] += "\n\n" + graph_context
+            for chunk_id in graph_trace["chunk_ids"]:
+                if chunk_id not in prepared["chunk_ids"]:
+                    prepared["chunk_ids"].append(chunk_id)
 
         print("\n[3/3] Generating answer with Groq...")
         llm_result = self.call_groq(prepared["messages"])
@@ -143,6 +164,7 @@ class RAGPipeline:
             "warnings": prepared["warnings"],
             "total_tokens": llm_result["total_tokens"],
             "finish_reason": llm_result["finish_reason"],
+            "graph_trace": graph_trace,
         }
 
 
