@@ -10,8 +10,9 @@ files themselves). Anything not documented stays None and is shown as
     python scripts/source_registry.py --show     # print the registry
     python scripts/source_registry.py --check    # verify hashes + chunk links
 
-file_sha256 identifies the exact bytes of the raw file we hold. It is NOT the
-publisher's official version identifier.
+file_sha256 identifies the raw file we hold (text files are hashed with LF line
+endings so Windows/Linux checkouts agree). It is NOT the publisher's official
+version identifier.
 """
 from __future__ import annotations
 
@@ -107,8 +108,18 @@ for _raw, _clean, _url in (
     })
 
 
+# Text files are hashed with LF line endings: git on Windows may check them out with CRLF
+# (no .gitattributes in this repo), which would change the bytes but not the content.
+# Binary files (pdf, xlsx, xls, ...) are hashed exactly as stored.
+_TEXT_EXTENSIONS = {".html", ".htm", ".json", ".txt", ".csv", ".md"}
+
+
 def sha256_file(path: str) -> str:
     h = hashlib.sha256()
+    if os.path.splitext(path)[1].lower() in _TEXT_EXTENSIONS:
+        with open(path, "rb") as fh:
+            h.update(fh.read().replace(b"\r\n", b"\n"))
+        return h.hexdigest()
     with open(path, "rb") as fh:
         for block in iter(lambda: fh.read(1 << 20), b""):
             h.update(block)
@@ -144,7 +155,7 @@ def build_registry(root: str = ROOT, chunks_path: str = CHUNKS_PATH) -> Dict[str
         "generated_by": "scripts/source_registry.py --build",
         "notes": [
             "Null / 'unavailable' means the information is not documented; it is not an error.",
-            "file_sha256 identifies the bytes of the file we hold, not the publisher's official version.",
+            "file_sha256 identifies the file we hold, not the publisher's official version. Text files (.html, .json, ...) are hashed with LF line endings so the value is identical on Windows and Linux; binary files are hashed as stored.",
             "supersedes is null everywhere: only one version of each source is held.",
             "Raw files not present in the index (ANPP, cefixime/clindamycine pages) are not registered.",
         ],

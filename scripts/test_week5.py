@@ -72,6 +72,18 @@ class TestRegistry(unittest.TestCase):
         ansm = next(d for d in REGISTRY["documents"] if d["document_id"] == "ansm-thesaurus-2023-09")
         self.assertEqual(ansm["file_sha256"], manifest_hash)
 
+    def test_hash_is_platform_independent_for_text_files_only(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            def write(name, data):
+                path = os.path.join(d, name)
+                with open(path, "wb") as fh:
+                    fh.write(data)
+                return sr.sha256_file(path)
+            self.assertEqual(write("a.json", b"x\ny\n"), write("b.json", b"x\r\ny\r\n"))   # LF == CRLF
+            self.assertEqual(write("a.html", b"x\ny\n"), write("b.html", b"x\r\ny\r\n"))
+            self.assertNotEqual(write("a.pdf", b"x\ny\n"), write("b.pdf", b"x\r\ny\r\n"))  # binary: exact bytes
+
     def test_unknown_fields_stay_unknown(self):
         miph = next(d for d in REGISTRY["documents"] if d["source"].startswith("Nomenclature"))
         self.assertIsNone(miph["publication_date"])
@@ -134,6 +146,12 @@ class TestCitations(unittest.TestCase):
         self.assertEqual(refs["referenced_ids"], [INT_ID])
         got = {u["chunk_id"]: u["in_corpus"] for u in refs["unverified_references"]}
         self.assertEqual(got, {"ansm-p9-int-99999": False, "nomenclature-00001": True})
+
+    def test_lookalike_unicode_hyphens_in_answer_still_match(self):
+        cites = ct.build_citations([INT_ID], {INT_ID: CORPUS[INT_ID]}, (), REGISTRY, CORPUS)
+        for ch in ("\u2010", "\u2011", "\u2013", "\u2212"):
+            answer = "Chunk " + INT_ID.replace("-", ch)
+            self.assertEqual(ct.check_answer_references(answer, cites, CORPUS)["referenced_ids"], [INT_ID], repr(ch))
 
     def test_id_boundary_is_respected(self):
         cites = ct.build_citations([INT_ID], {INT_ID: CORPUS[INT_ID]}, (), REGISTRY, CORPUS)
