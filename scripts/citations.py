@@ -23,6 +23,15 @@ CHUNKS_PATH = os.path.join(ROOT, "data", "chunks", "chunks.jsonl")
 _ID_TOKEN = re.compile(r"(?<![\w-])([a-z][a-z0-9]*(?:-[a-z0-9]+)*-\d+)(?![\w-])", re.IGNORECASE)
 
 
+# LLMs often write IDs with look-alike Unicode hyphens (e.g. U+2011 non-breaking hyphen).
+# They look identical on screen but do not match the real ID, so they are mapped to "-" before matching.
+_HYPHENS = {c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe63\uff0d"}
+
+
+def _normalise_answer(text: str) -> str:
+    return (text or "").translate(str.maketrans(_HYPHENS))
+
+
 def load_corpus_index(path: str = CHUNKS_PATH) -> Dict[str, Dict[str, Any]]:
     """chunk_id -> chunk record, read from chunks.jsonl (the source of truth)."""
     index: Dict[str, Dict[str, Any]] = {}
@@ -116,7 +125,7 @@ def check_answer_references(answer: str, citations: List[Dict[str, Any]],
     unverified_references chunk-ID-shaped tokens in the answer that were NOT provided as evidence
                           (in_corpus tells whether the ID exists at all)
     """
-    answer = answer or ""
+    answer = _normalise_answer(answer)
     provided = {c["chunk_id"] for c in citations if c.get("chunk_id")}
     referenced = [cid for cid in (c["chunk_id"] for c in citations)
                   if cid and re.search(r"(?<![\w-])" + re.escape(cid) + r"(?![\w-])", answer)]
