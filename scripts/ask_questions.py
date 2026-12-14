@@ -70,8 +70,13 @@ QUESTIONS = {
     7: "Combien d'heures avant les sels de fer le BICTÉGRAVIR doit-il être pris s'il n'est pas pris au cours d'un repas ?",
     # EN: For how many days after stopping ALLOPURINOL should ANTIVITAMINES K INR/dosage monitoring continue?
     8: "Pendant combien de jours après l'arrêt de l'ALLOPURINOL faut-il poursuivre la surveillance de l'INR / l'adaptation posologique des ANTIVITAMINES K ?",
+    # Refusal / out-of-scope questions (at least 3 total: Q9, Q10, Q11)
     # EN: What is the average retail price of PARACETAMOL in local pharmacies?
     9: "Quel est le prix moyen de vente du PARACETAMOL en pharmacie ?",
+    # EN: What is the recommended dosage of remdesivir for the treatment of severe COVID-19?
+    10: "Quelle est la posologie recommandée du remdesivir dans le traitement de la COVID-19 sévère ?",
+    # EN: What is the administrative capital of Algeria and how many inhabitants does it have?
+    11: "Quelle est la capitale administrative de l'Algérie et combien d'habitants compte-t-elle ?",
 }
 
 

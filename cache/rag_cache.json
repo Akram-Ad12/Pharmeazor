@@ -1,0 +1,123 @@
+{
+  "1": {
+    "question": "Un patient de 68 ans, hypertendu, est traité au long cours par du ramipril et de la spironolactone. Il se plaint de douleurs au genou depuis une semaine et demande de l'ibuprofène sans ordonnance à l'officine. Que disent les sources sur : (1) l'association de l'ibuprofène avec chacun de ces deux médicaments, et le niveau de chaque interaction ; (2) la dose maximale quotidienne d'ibuprofène chez l'adulte en vente libre ; (3) les précautions liées à l'âge du patient ; (4) quels autres antalgiques ou anti-inflammatoires de la liste ont des mises en garde avec ces deux traitements ? Cite la source de chaque information.",
+    "status": "abstain",
+    "answer": "Les sources disponibles ne permettent pas de répondre à cette question avec des éléments documentés suffisants.",
+    "chunk_ids": [],
+    "warnings": [
+      "Could not verify term(s): patient, 68, ans, hypertendu, traite, long, cours, ramipril, plaint, douleurs, genou, depuis, semaine, demande, ibuprofene, sans, ordonnance, officine, disent, sources, 1, chacun, deux, niveau, chaque, dose, maximale, quotidienne, adulte, vente, libre, 3, precautions, liees, 4, antalgiques, ont, mises, garde, cite, source, information. Results only reflect: spironolactone, 2, age, autres, anti, inflammatoires."
+    ],
+    "total_tokens": 0,
+    "finish_reason": "retrieval_abstention"
+  },
+  "2": {
+    "question": "Quel est le risque de l'association de l'ACIDE ACETYLSALICYLIQUE avec l'ACETAZOLAMIDE ?",
+    "status": "ok",
+    "answer": "**Risque de l’association : Association déconseillée**  \n\n- **Majoration des effets indésirables** : l’association augmente le risque d’effets indésirables, en particulier :\n  - **Acidose métabolique**,\n  - **Accumulation d’acide acétylsalicylique** (notamment à doses élevées),\n  - **Accumulation d’acétazolamide**.  \n\n- **Mécanisme** : l’acétazolamide diminue l’élimination de l’acide acétylsalicylique, ce qui conduit à une hausse de sa concentration plasmique et accentue les effets toxiques.\n\n*Source : ANSM Thesaurus, « ACIDE ACETYLSALICYLIQUE + ACETAZOLAMIDE », niveau d’association « Association déconseillée », page 4, Chunk ID ansm-p4-int-00005.*",
+    "chunk_ids": [
+      "ansm-p4-int-00005"
+    ],
+    "warnings": [],
+    "total_tokens": 879,
+    "finish_reason": "stop"
+  },
+  "3": {
+    "question": "Combien de temps après l'arrêt de l'ACITRETINE avec l'ALCOOL persiste le risque tératogène ?",
+    "status": "ok",
+    "answer": "**Réponse documentée :**  \nChez la femme en âge de procréer, le risque tératogène lié à la combinaison acitrétine + alcool persiste **pendant le traitement et pendant les 2 mois qui suivent l’arrêt du traitement**【ansm-p10-int-00068, ANSM Thesaurus, p. 10】【ansm-p7-int-00032, ANSM Thesaurus, p. 7】.  \n\n**Informations absentes :**  \nAucun autre délai (au‑delà de ces 2 mois) n’est mentionné dans les sources fournies.",
+    "chunk_ids": [
+      "ansm-p10-int-00068",
+      "ansm-p7-int-00032"
+    ],
+    "warnings": [
+      "Could not verify term(s): combien, temps, apres, arret, persiste, teratogene. Results only reflect: acitretine, alcool."
+    ],
+    "total_tokens": 1099,
+    "finish_reason": "stop"
+  },
+  "4": {
+    "question": "Quel écart horaire est recommandé entre l'AFATINIB et l'AMIODARONE ?",
+    "status": "ok",
+    "answer": "**Réponse documentée :**  \nIl est recommandé d’administrer l’amiodarone le plus à distance possible de l’afatinib, en respectant de préférence **un intervalle de 6 heures ou de 12 heures** entre les deux prises【ANSM Thesaurus, p. 13, Chunk ID ansm-p13-int-00104】.  \n\n**Informations non disponibles :**  \nAucune autre précision (par exemple, si un intervalle de 6 h ou de 12 h est préféré selon le contexte clinique) n’est fournie dans les sources consultées.",
+    "chunk_ids": [
+      "ansm-p13-int-00104",
+      "ansm-p7-int-00038"
+    ],
+    "warnings": [
+      "Could not verify term(s): ecart, horaire, recommande. Results only reflect: afatinib, amiodarone."
+    ],
+    "total_tokens": 1089,
+    "finish_reason": "stop"
+  },
+  "5": {
+    "question": "Quelle est la dose quotidienne maximale de SIMVASTATINE avec l'AMLODIPINE ?",
+    "status": "abstain",
+    "answer": "Les sources disponibles ne permettent pas de répondre à cette question avec des éléments documentés suffisants.",
+    "chunk_ids": [],
+    "warnings": [],
+    "total_tokens": 0,
+    "finish_reason": "retrieval_abstention"
+  },
+  "6": {
+    "question": "Quelle est la dose quotidienne maximale d'ATORVASTATINE avec la CICLOSPORINE ?",
+    "status": "abstain",
+    "answer": "Les sources disponibles ne permettent pas de répondre à cette question avec des éléments documentés suffisants.",
+    "chunk_ids": [],
+    "warnings": [],
+    "total_tokens": 0,
+    "finish_reason": "retrieval_abstention"
+  },
+  "7": {
+    "question": "Combien d'heures avant les sels de fer le BICTÉGRAVIR doit-il être pris s'il n'est pas pris au cours d'un repas ?",
+    "status": "abstain",
+    "answer": "Les sources disponibles ne permettent pas de répondre à cette question avec des éléments documentés suffisants.",
+    "chunk_ids": [],
+    "warnings": [
+      "Could not verify term(s): combien, heures, avant, doit, etre, pris, pas, repas. Results only reflect: sels, fer, bictegravir, cours."
+    ],
+    "total_tokens": 0,
+    "finish_reason": "retrieval_abstention"
+  },
+  "8": {
+    "question": "Pendant combien de jours après l'arrêt de l'ALLOPURINOL faut-il poursuivre la surveillance de l'INR / l'adaptation posologique des ANTIVITAMINES K ?",
+    "status": "abstain",
+    "answer": "Les sources disponibles ne permettent pas de répondre à cette question avec des éléments documentés suffisants.",
+    "chunk_ids": [],
+    "warnings": [],
+    "total_tokens": 0,
+    "finish_reason": "retrieval_abstention"
+  },
+  "9": {
+    "question": "Quel est le prix moyen de vente du PARACETAMOL en pharmacie ?",
+    "status": "abstain",
+    "answer": "Les sources disponibles ne permettent pas de répondre à cette question avec des éléments documentés suffisants.",
+    "chunk_ids": [],
+    "warnings": [],
+    "total_tokens": 0,
+    "finish_reason": "retrieval_abstention"
+  },
+  "10": {
+    "question": "Quelle est la posologie recommandée du remdesivir dans le traitement de la COVID-19 sévère ?",
+    "status": "ok",
+    "answer": "**Information documentée :**  \nAucun des documents fournis ne contient de donnée concernant la posologie du remdesivir dans le traitement de la COVID‑19 sévère. Les extraits présentés portent uniquement sur des médicaments contenant du piroxicam ou du paracétamol/codéine (voir : *nomenclature‑00585*, *nomenclature‑00590*, *nomenclature‑00720*). Aucun de ces passages ne mentionne le remdesivir, la COVID‑19 ou une posologie associée.\n\n**Conclusion :**  \nLes sources consultées ne permettent pas de répondre à la question sur la posologie recommandée du remdesivir pour la COVID‑19 sévère. Pour obtenir cette information, il conviendra de se référer à des documents officiels (par exemple les recommandations de l’OMS, de l’EMA ou les notices d’autorisation de mise sur le marché du remdesivir).",
+    "chunk_ids": [
+      "nomenclature-00585",
+      "nomenclature-00590",
+      "nomenclature-00720"
+    ],
+    "warnings": [
+      "Could not verify term(s): posologie, recommandee, remdesivir, covid, severe. Results only reflect: 19."
+    ],
+    "total_tokens": 1538,
+    "finish_reason": "stop"
+  },
+  "11": {
+    "question": "Quelle est la capitale administrative de l'Algérie et combien d'habitants compte-t-elle ?",
+    "status": "abstain",
+    "answer": "Les sources disponibles ne permettent pas de répondre à cette question avec des éléments documentés suffisants.",
+    "chunk_ids": [],
+    "warnings": [],
+    "total_tokens": 0,
+    "finish_reason": "retrieval_abstention"
+  }
+}
