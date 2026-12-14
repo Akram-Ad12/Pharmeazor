@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Table of sources
 # Corpus Sources and Collection Compliance (`docs/sources.md`)
 
@@ -6,6 +7,12 @@ Figures below are counted directly from `chunks.jsonl`.
 ## 1. Summary Table of Sources (4,978 Passages Total)
 
 ## 1. Sources: documents and excerpts, URL, date, method
+=======
+# Corpus Sources and Collection Compliance (`docs/sources.md`)
+
+## 1. Summary Table of Sources (4,978 Passages Total)
+
+>>>>>>> 60e78321b48e7b4c35fcd929166ffc2cbcb3ba55
 | Source | Authority Level | Processed Documents (Cleaned Files) | Passages (`chunks.jsonl`) | Origin URL(s) | Document / Collection Date | Collection and Extraction Method |
 | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
 | **ANSM Thesaurus** *(Thesaurus of Drug-Drug Interactions)* | 3 | **1** PDF document (`20230915-thesaurus-interactions-medicamenteuses-septembre-2023_pdf.txt`) | **3,367** *(3,202 interaction entries + 165 pharmacological class definitions)* | `https://ansm.sante.fr/` *(Official ANSM Reference — September 2023)* | Edition: **2023-09-15** *(September 2023)* | Official PDF reference download, page-by-page text extraction (`PyMuPDF` / `fitz`), followed by structural chunking by pharmacological class and interaction pair. |
@@ -15,6 +22,7 @@ Figures below are counted directly from `chunks.jsonl`.
 | **ANPP** *(National Agency for Pharmaceutical Products)* | 1 | **0** usable documents retained in `chunks.jsonl` | **0** | `https://anpp.dz/fr/` | Attempts: **November – December 2026** | Manual collection and targeted exploration (see detailed note in Section 2). |
 | **TOTAL** | — | **10** cleaned files indexed | **4,978** | — | — | — |
 
+<<<<<<< HEAD
 | Source | Documents | Excerpts (chunks) | URL | Date | Method |
 |---|---|---|---|---|---|
 | **Nomenclature officielle (MIPH)**, authority level 2 | 1 Excel file (3 sheets: current, non-renewed, withdrawn) | **1,570** `drug_record` (663 current, 290 non-renewed, 617 withdrawn) | Official MIPH URL https://www.miph.gov.dz/fr/telechargements/ ; local file `data/raw/clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx` | Nomenclature version **August 2026** | `clean_nomenclature.py`: Excel parsing, DCI normalisation, filter on the 40-drug list → `nomenclature_40_drugs_clean.csv`; `chunk_documents.py`: 1 chunk per product row |
@@ -26,6 +34,10 @@ Figures below are counted directly from `chunks.jsonl`.
 ---
 
 Check: 1,570 + 3,367 + 5 + 36 = 4,978.
+=======
+---
+
+>>>>>>> 60e78321b48e7b4c35fcd929166ffc2cbcb3ba55
 ## 2. Note on ANPP: Drugs Without Usable SmPCs and Manual Collection
 
 * **Status in Corpus:** **0 passages** from `anpp.dz` are included in `chunks.jsonl`, as no Summary of Product Characteristics (SmPC / *RCP*) or usable patient leaflet corresponding to the target specialties could be retrieved from the portal.
@@ -55,4 +67,8 @@ Specifically, clinical and regulatory coverage across the corpus breaks down as 
 | **ANPP** (`https://anpp.dz/fr/`) | **Checked and archived on 2026-11-20** (`https://anpp.dz/robots.txt`) — allows access to public `/fr/` pages and only restricts `/wp-admin/` (except `admin-ajax.php`). | Public institutional portal of the ANPP. No explicit restriction against academic consultation of public regulatory documents. | **Manual collection only** adopted after the initial check; no large-scale automated scraping (`0` ANPP documents retained in the final corpus). |
 | **Med'Algérie** (`https://medal-dz.com/`) | **Checked and archived on 2026-11-20** (`https://medal-dz.com/robots.txt`) — no `Disallow` directive on `/search.php` for public search queries. | Public database of registered medicines in Algeria (non-commercial documentary and academic use). | Strictly limited to **3 INNs** (`AMOXICILLINE`, `CEFIXIME`, `CLINDAMYCINE`) via `parser_3.py` (3 search result pages), without site-wide crawling or authentication bypass; commercial/pricing fields stripped (`clean_data_3.py`). |
 | **Pharm'Net** (`https://pharmnet-dz.com/`) | **Checked and archived on 2026-11-20** (`https://pharmnet-dz.com/robots.txt`) — public access permitted for general drug sheets; professional module restricted behind authentication. | Pharm'Net terms restrict its drug-interaction checker module exclusively to licensed healthcare professionals registered with the Medical/Pharmacy Board. | **Explicit Confirmation:** **No demo interactions or data from Pharm'Net's restricted professional module were collected or used.** Only **5 public product sheets** (registration status, INN, dosage form, strength, manufacturer) were manually collected; the only interaction-related text in those 5 passages is the public banner stating that interaction details are reserved for healthcare professionals. |
+<<<<<<< HEAD
 | **MIPH & ANSM** (`miph.gov.dz`, `ansm.sante.fr`) | **Verified on 2026-11-20** — direct download of officially published open-access files. | Official public publications (MIPH National Nomenclature August 2026; ANSM Thesaurus September 2023) released for public health and regulatory reference. | Single download of official published files, systematic attribution of source and authority level in passage metadata (`chunks.jsonl`), with no alteration of numerical values. |
+=======
+| **MIPH & ANSM** (`miph.gov.dz`, `ansm.sante.fr`) | **Verified on 2026-11-20** — direct download of officially published open-access files. | Official public publications (MIPH National Nomenclature August 2026; ANSM Thesaurus September 2023) released for public health and regulatory reference. | Single download of official published files, systematic attribution of source and authority level in passage metadata (`chunks.jsonl`), with no alteration of numerical values. |
+>>>>>>> 60e78321b48e7b4c35fcd929166ffc2cbcb3ba55
